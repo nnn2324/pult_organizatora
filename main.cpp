@@ -337,8 +337,31 @@ public:
 
         const QString shift1 = makeId();
         const QString shift2 = makeId();
-        shifts.append({shift1, "Утренняя смена — главная площадка", mainSite, mainRoom, "Открытие фестиваля и встреча гостей.", now.addDays(1).addHours(8), now.addDays(1).addHours(14), {pos1, pos2, pos3}});
-        shifts.append({shift2, "Вечерняя смена — мастер-классы", greenSite, greenRoom, "Сопровождение вечерней программы.", now.addDays(1).addHours(16), now.addDays(1).addHours(21), {pos1, pos3}});
+
+        // Создаём смены по полям, чтобы даты имели явный тип QDateTime.
+        // Это также не позволяет компилятору трактовать даты как пары QString.
+        Shift morningShift;
+        morningShift.id = shift1;
+        morningShift.name = QStringLiteral("Утренняя смена — главная площадка");
+        morningShift.siteId = mainSite;
+        morningShift.roomId = mainRoom;
+        morningShift.description = QStringLiteral("Открытие фестиваля и встреча гостей.");
+        morningShift.start = now.addDays(1).addHours(8);
+        morningShift.end = now.addDays(1).addHours(14);
+        morningShift.positionIds = QStringList{pos1, pos2, pos3};
+        shifts.append(morningShift);
+
+        Shift eveningShift;
+        eveningShift.id = shift2;
+        eveningShift.name = QStringLiteral("Вечерняя смена — мастер-классы");
+        eveningShift.siteId = greenSite;
+        eveningShift.roomId = greenRoom;
+        eveningShift.description = QStringLiteral("Сопровождение вечерней программы.");
+        eveningShift.start = now.addDays(1).addHours(16);
+        eveningShift.end = now.addDays(1).addHours(21);
+        eveningShift.positionIds = QStringList{pos1, pos3};
+        shifts.append(eveningShift);
+
         assignments.append({makeId(), shift1, {{pos1, {vol1}}, {pos2, {vol2}}}});
 
         workTypes.append({makeId(), "Настройка оборудования"});
